@@ -15,23 +15,23 @@ class Minecraft:
                       id INTEGER PRIMARY KEY AUTOINCREMENT,
                       name TEXT NOR NULL
                   ) 
-              """) #создаём таблицу exists нужен чтоб при повторения  самой таблицы  было ошибки 
+              """) #создаём таблицу exists нужен чтоб при повторения  самой таблицы чтоб было ошибки 
               cur.execute("""
-                  CREATE TABLE IF NOT EXISTS fps (
-                     skin INTEGER PRIMARY KEY AUTOINCREMENT,
-                     value INTEGER NOT NULL
+                  CREATE TABLE IF NOT EXISTS fps ( 
+                     skin INTEGER PRIMARY KEY AUTOINCREMENT, #обязатель уникальный ключ чтоб не было повторяющихсяч ников 
+                     value INTEGER NOT NULL #в конце определенные ограничения
                   )
               """)
-     def skins_show(self):
+     def skins_show(self): #функция внутри которой ключ объекта
          if self.skins == "steve":
             print("скин стива")
          elif self.skins == "алех":
             print("скин алекса")
          else:
-            print("неизвестно")
-         with sqlite3.connect(self.file_db) as conn:
-             cur = conn.cursor()
-             cur.execute("INSERT INTO skins (name) VALUES(?)", (self.skins,))
+            print("неизвестно") #проверка условий 
+         with sqlite3.connect(self.file_db) as conn: #снова открываем файл
+             cur = conn.cursor() #переменная внтури которой у нас лежит сам файл
+             cur.execute("INSERT INTO skins (name) VALUES(?)", (self.skins,)) #переменная отправление запроса строке новым данным в переменную
      def fps_show(self):
           if self.fps == "фпсик":
              print("300 фпс")
@@ -41,13 +41,13 @@ class Minecraft:
               cur = conn.cursor()
               cur.execute("INSERT INTO fps (value) Values (?)", (self.fps,))
      def show_oll(self):
-         with sqlite3.connect(self.file_db) as conn:
+         with sqlite3.connect(self.file_db) as conn: #открываем файл 
             cur = conn.cursor()
-            print("Skins", cur.execute("SELECT * FROM Skins").fetchall())
+            print("Skins", cur.execute("SELECT * FROM Skins").fetchall()) #чтение данных
             print("FPS", cur.execute("SELECT * FROM FPS").fetchall())
-igrok1 = Minecraft("steve", 300)
+igrok1 = Minecraft("steve", 300) #создали два объекта с данными 
 igrok2 = Minecraft("alex", 60)
-igrok1.skins_show()
+igrok1.skins_show() #вызвали все функции
 igrok1.fps_show()
 igrok2.skins_show()
 igrok2.fps_show()
